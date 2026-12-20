@@ -200,6 +200,26 @@ html{scroll-behavior:auto;scroll-padding-top:70px}
 .rl-wp-figs figcaption{font-size:.86rem;color:var(--sub);margin-top:6px;line-height:1.45}.rl-wp-figs figcaption strong{display:block;color:var(--ink)}
 @media (max-width:760px){.rl-wp-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-wp-book{flex-direction:column}.rl-wp-book img{width:120px}}
 .rl-wp-booth{margin:8px 0 26px;max-width:520px}.rl-wp-booth img{display:block;width:100%;height:auto;border:1px solid var(--line)}.rl-wp-booth figcaption{font-size:.86rem;color:var(--sub);margin-top:6px;line-height:1.5}.rl-wp-booth figcaption strong{display:block;color:var(--ink)}.rl-wp-simh{margin:8px 0 0;font-size:1.06rem}
+
+.rl-insight{margin:26px 0 30px;padding:20px 22px 22px;background:#fffbe0;border:1px solid #e9d97a;border-top:5px solid var(--yel)}
+.rl-insight h3{margin:0 0 12px;font-size:1.18rem}
+.rl-insight h4{margin:0 0 6px;font-size:.98rem}
+.rl-insight-grid{display:grid;grid-template-columns:3fr 2fr;gap:26px}
+.rl-insight-grid>div>h4+ol,.rl-insight-grid>div>h4+ul{margin-top:0}
+.rl-insight ol,.rl-insight ul{padding-left:1.2em;margin:0 0 14px}
+.rl-insight li{margin:0 0 8px;line-height:1.6;font-size:.95rem}
+@media(max-width:800px){.rl-insight-grid{grid-template-columns:1fr;gap:6px}}
+.rl-shortcuts{position:sticky;top:var(--rl-bar-h,56px);z-index:14}
+.rl-kaist-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rl-button-line{background:#fff!important;color:#111!important;border:2px solid #111!important}
+.rl-kaist-page .kf{border:1px solid #111;padding:3mm 4mm;display:flex;flex-direction:column;gap:2mm}
+.rl-kaist-page .kf h2{font-size:12pt;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rl-kaist-page .kf h2 small{font-weight:400;font-size:9.5pt}
+.rl-kaist-page .kt{white-space:pre-wrap;font-size:10.5pt;line-height:1.6;flex:1}
+.rl-kaist-page .kl{flex:1;min-height:20mm;background-image:linear-gradient(to bottom,transparent 8.2mm,#aaa 8.2mm);background-size:100% 8.5mm;background-repeat:repeat-y}
+.rl-kaist-page table{width:100%;border-collapse:collapse;font-size:10pt}.rl-kaist-page th,.rl-kaist-page td{border:1px solid #111;padding:2mm;vertical-align:top;text-align:left}
+html.rl-printing .rl-kaist-page{height:auto;min-height:270mm;padding:1mm 1.5mm}
+.rl-totop{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #111;background:var(--yel,#ffd91a);color:#111;font:700 .78rem/1.1 Pretendard,"Malgun Gothic",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}.rl-totop.on{opacity:1;visibility:visible;transform:none}.rl-totop span{font-size:1.1rem;line-height:1}@media print{.rl-totop{display:none!important}}@media(max-width:510px){.rl-totop{right:12px;bottom:12px;width:46px;height:46px}}
 </style></head><body id="top">
 <div class="read-link-bar" role="navigation" aria-label="사이트 메뉴"><div class="w rl-topbar">
 <a href="#reading" data-rl-tab-link="reading" aria-current="page">READ:LINK</a>
@@ -451,6 +471,9 @@ html{scroll-behavior:auto;scroll-padding-top:70px}
 <label for="rl-books">독서이력 · 최대 3권</label><textarea id="rl-books" rows="5" placeholder="책 제목 / 저자 / 출판사 / 읽은 계기와 생각의 변화"></textarea>
 <p class="rl-meta">작성 내용은 이 화면에서만 확인할 수 있습니다.</p></div>
 </details>
+<div class="rl-kaist-actions"><button type="button" class="rl-button" id="kaist-print">자기소개서 양식 인쇄 · A4 4쪽</button><button type="button" class="rl-button rl-button-line" id="kaist-download">한글·워드 파일로 내려받기 (.doc)</button></div>
+<p class="rl-meta">위 연습 칸에 쓴 내용이 있으면 양식에 채워서 인쇄하거나 내려받고, 비어 있으면 빈 양식이 나옵니다. 내려받은 .doc 파일은 한글과 MS 워드에서 열고 고칠 수 있습니다.</p>
+<div id="kaist-pages" hidden></div>
 <p class="rl-meta">자료 · 첨부 「카이스트 자기소개서(질문의 힘), 독서 목록」 HWP. 가상 사례는 수업 연습용입니다.</p>
 </div></section>
 
@@ -493,28 +516,39 @@ html{scroll-behavior:auto;scroll-padding-top:70px}
 </div></section>
 
 </div><div data-rl-page="s3" data-rl-tab="lib" data-rl-title="책 찾기" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>책 찾기</span></div><section id="s3"><div class="w"><h2>꾸준한 책, 떠오른 책, 최근 비중이 줄어든 책</h2>
-<p class="lead">5년 동안 10번 이상 읽힌 책 <span id="bn"></span>권을 흐름에 따라 나누었습니다. 막대는 2022년부터 2026년까지 1학기 활동 1,000건당 기록이고, 빨간 막대가 2026년입니다. 막대 높이는 책마다 가장 높은 해에 맞추었으므로, 한 책의 흐름만 보고 다른 책과 높이를 견주지 마세요. 많이 읽힌 정도는 5년 합계로 비교하세요.</p>
+<p class="lead">5년 동안 10번 이상 읽힌 책 <span id="bn"></span>권을 흐름에 따라 나누었습니다. 막대는 2022년부터 2026년까지 1학기 활동 1,000건당 기록이고, 빨간 막대가 2026년입니다. 막대 높이는 책마다 가장 높은 해에 맞추었으므로, 한 책의 흐름만 보고 다른 책과 높이를 견주지 마세요. 많이 읽힌 정도는 5년 합계로 비교하세요.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>꾸준한 책 11권은 수학·물리·생명과학 교양서입니다.</strong> 『미적분의 쓸모』(131건), 『이기적 유전자』(126건), 『부분과 전체』(110건)처럼 다섯 해 모두 50위 안에 든 책은 해마다 학생이 바뀌어도 계속 읽혔습니다. 선배에서 후배로 이어지는 학교의 ‘기본 서가’로 볼 수 있습니다.</li>
+<li><strong>떠오른 책은 개념을 생활과 잇는 책이 많습니다.</strong> 『같기도 하고 아니 같기도 하고』, 『미적분의 힘』, 『수학의 쓸모』, 『세상물정의 물리학』처럼 교과 개념이 실제 세상에서 어떻게 쓰이는지 보여 주는 책이 2025·26년에 두 배 넘게 늘었습니다.</li>
+<li><strong>비중이 줄어든 책에는 인문·사회 고전이 눈에 띕니다.</strong> 『멋진 신세계』, 『사피엔스』가 여기에 들어갑니다. ‘주제와 교과’에서도 인문·사회·언어 기록이 11%에서 8%로 줄었습니다.</li>
+<li><strong>한 해에 몰린 23권에는 공학 책이 여럿 있습니다.</strong> 『축적의 시간』, 『공학의 미래』, 『공학이란 무엇인가』는 특정 해에 집중적으로 읽혔습니다. 수업 도서 목록의 영향일 가능성이 큽니다(‘수업과 책’ 참고).</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>막대 높이는 책마다 가장 많이 읽힌 해를 기준으로 맞췄습니다. 책끼리 비교할 때는 ‘5년 합계’ 숫자를 보세요.</li><li>2026년은 1학기 기록만 들어 있습니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>꾸준한 책 한 권과 떠오른 책 한 권을 골라 보세요. 두 책은 독자에게 어떤 질문을 남기나요?</li><li>내 학년이 다음 해 후배에게 남길 ‘꾸준한 책’ 한 권을 고른다면?</li></ul></div></div></div>
 <div class="ctl" id="pat" role="group" aria-label="흐름"></div>
 <div class="ctl" style="margin-top:0"><input id="q" type="search" placeholder="책 제목이나 저자로 찾기" aria-label="책 찾기"><select id="ar" aria-label="분야"></select></div>
 <p class="cap" id="patx"></p><div class="tw"><table><thead><tr><th>책</th><th class="hide">주로 읽힌 분야</th><th>1학기 흐름</th><th class="n">5년 합계</th></tr></thead><tbody id="list"></tbody></table></div><button class="more" id="more">더 보기</button></div></section></div>
 <div data-rl-page="s4" data-rl-tab="lib" data-rl-title="주제와 교과" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>주제와 교과</span></div><section id="s4" class="alt"><div class="w"><h2 id="th"></h2>
-<p class="lead" id="tl"></p>
+<p class="lead" id="tl"></p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>인공지능 책이 가장 크게 늘었습니다.</strong> 제목에 인공지능(딥러닝·머신러닝 포함)이 든 책은 1학기 활동 1,000건당 17건(2022)에서 45건(2026)이 되어, 12개 주제 가운데 가장 많이 늘었습니다. 알고리즘·코딩(21→32건), 미적분(17→31건), 신소재·배터리·반도체(13→21건)도 함께 올랐습니다.</li>
+<li><strong>학기를 타는 주제가 있습니다.</strong> 선형대수 책은 1학기에 1,000건당 11~23건 읽히지만 2학기에는 0.5~5건으로 떨어집니다. 확률·통계도 비슷합니다. 교육과정에서 그 과목을 배우는 시기를 따라 움직이는 책입니다.</li>
+<li><strong>독서가 교과 안으로 들어오고 있습니다.</strong> ‘기록한 교과’로 바꿔 보면 수학(17→21%), 물리(12→15%), 화학·생명과학(8→11%)의 비율이 올랐습니다. 반면 인문·사회·언어(11→8%)와 공학·디자인(6→4%)은 줄었습니다. 공학 인문독서가 채워 줄 빈자리입니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>‘책 제목’에 든 낱말로 나눈 것이라 책 내용과 다를 수 있습니다.</li><li>과목을 정하지 않은 ‘공통’ 기록이 29%에서 22%로 줄면서 다른 교과의 비율이 함께 올라간 몫도 있습니다.</li><li>양자·우주 책은 2025년에 정점을 찍고 2026년에 줄었습니다. 한 해의 변화만으로 흐름이 꺾였다고 보기는 이릅니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>인공지능 책이 늘어난 까닭을 세 가지로 추측해 보고, 어떤 자료로 확인할 수 있을지 말해 보세요.</li><li>공학·디자인 교과의 독서 기록을 늘리려면 어떤 책을 어느 수업에서 소개하면 좋을까요?</li></ul></div></div></div>
 <div class="ctl" id="tsel" role="group" aria-label="보기"><button data-v="topics">책 제목의 주제</button><button data-v="areas">기록한 교과</button></div>
 <div class="mini" id="mini"></div>
 <details><summary>숫자 표로 보기 (2학기 포함)</summary><div class="tw"><table id="ttab"></table></div></details></div></section></div>
 <div data-rl-page="s2" data-rl-tab="lib" data-rl-title="수업과 책" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>수업과 책</span></div><section id="s2" class="alt"><div class="w"><h2 id="h2s2">한 수업에서 주로 읽힌 책일수록 한 해에 몰린다</h2>
-<p class="lead">공학개론이나 선형대수학처럼 한 과목에서 주로 읽힌 책은 어느 해에 크게 늘었다가 사라지곤 합니다. 1학기 기록이 15건 이상인 책을 비교했습니다. 한 과목이 절반 이상을 차지한 <span id="c1"></span>, 나머지 <span id="c2"></span>이 한 해에 몰렸습니다.</p><p class="cap" style="margin-top:12px"><b>두 비율을 구하는 법.</b> 과목 비율은 5년 동안의 기록 30건 가운데 18건이 공학개론이면 60%입니다. ‘한 해에 몰린 책’은 1학기 기록 20건 가운데 10건 이상이 같은 해에 있는 책입니다.</p>
+<p class="lead">공학개론이나 선형대수학처럼 한 과목에서 주로 읽힌 책은 어느 해에 크게 늘었다가 사라지곤 합니다. 1학기 기록이 15건 이상인 책을 비교했습니다. 한 과목이 절반 이상을 차지한 <span id="c1"></span>, 나머지 <span id="c2"></span>이 한 해에 몰렸습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>한 과목에 몰린 책은 한 해에 반짝 읽힙니다.</strong> 기록의 절반 이상이 한 과목에서 나온 22권 가운데 13권(59%)이 한 해에 몰렸습니다. 여러 과목에 퍼진 63권에서는 10권(16%)뿐입니다.</li>
+<li><strong>수업 추천의 힘이 큽니다.</strong> 『8일간의 선형대수학』은 기록의 97%가 선형대수학, 『축적의 시간』·『공학의 미래』는 92%가 공학개론에서 나왔습니다. 한 수업의 도서 목록이 그해 독서를 크게 움직였다는 뜻입니다.</li>
+<li><strong>오래 읽히는 책은 여러 교과가 함께 씁니다.</strong> 『침묵의 봄』은 가장 많이 쓴 과목도 23%, 『부분과 전체』는 28%에 그칩니다. 여러 수업에서 다른 질문으로 만나는 책이 5년 내내 읽혔습니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>수업 도서 목록과 직접 맞춰 본 결과는 아닙니다. 원인을 확정하려면 해당 과목의 추천 목록을 확인해야 합니다.</li><li>1학기 기록이 15건 이상인 책만 비교했습니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>공학개론에서만 읽힌 책을 물리·정보·사회 수업에서도 쓰려면 어떤 질문을 붙이면 좋을까요?</li><li>교과 협의회에서 두 과목 이상이 함께 추천할 ‘공동 도서’를 한 권 정해 본다면?</li></ul></div></div></div><p class="cap" style="margin-top:12px"><b>두 비율을 구하는 법.</b> 과목 비율은 5년 동안의 기록 30건 가운데 18건이 공학개론이면 60%입니다. ‘한 해에 몰린 책’은 1학기 기록 20건 가운데 10건 이상이 같은 해에 있는 책입니다.</p>
 <div class="two"><div><h3>한 해에 몰린 책</h3><p class="cap">가장 많이 읽힌 과목 하나가 차지하는 비율</p><div id="conc"></div></div><div><h3>5년 내내 읽힌 책</h3><p class="cap">가장 많이 읽힌 과목 하나가 차지하는 비율</p><div id="wide"></div></div></div>
 <p class="take">수업에서 소개한 책이나 과제 목록이 영향을 주었을 가능성이 있습니다. 이 자료만으로 원인을 확정할 수는 없어, 해당 과목의 도서 목록과 맞춰 보아야 합니다.</p></div></section></div>
 <div data-rl-page="s5" data-rl-tab="lib" data-rl-title="독후 활동 수치" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>독후 활동 수치</span></div><section id="s5"><div class="w"><h2>독후 활동 여덟 가지를 숫자로 보기</h2>
-<p class="lead">2025~2026년 독후 기록 <span id="en"></span>편에서 책을 읽은 뒤의 활동이나 생각이 드러난 문장을 찾았습니다. 2025년 1학기와 2026년 1학기를 비교하면 실험·탐구 경험을 쓴 글도 3%에서 <span class="nb">7%로</span> 늘었습니다. 물음표가 있는 글은 14%에서 <span class="nb">11%로</span> 조금 줄었습니다.</p>
+<p class="lead">2025~2026년 독후 기록 <span id="en"></span>편에서 책을 읽은 뒤의 활동이나 생각이 드러난 문장을 찾았습니다. 2025년 1학기와 2026년 1학기를 비교하면 실험·탐구 경험을 쓴 글도 3%에서 <span class="nb">7%로</span> 늘었습니다. 물음표가 있는 글은 14%에서 <span class="nb">11%로</span> 조금 줄었습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>‘앞으로 하겠다’는 계획이 가장 많이 늘었습니다.</strong> 계획이 드러난 글은 15%(2025년 1학기)에서 25%(2026년 1학기)가 되었습니다. 수업과 연결한 글은 두 학기 모두 24%로, 네 편 가운데 한 편꼴입니다.</li>
+<li><strong>직접 해 본 활동은 아직 적습니다.</strong> 실험·탐구는 3%에서 7%로 두 배가 되었지만, 만들기·코딩(4%)과 자료 더 찾기(4%)는 여전히 스무 편에 한 편이 안 됩니다. 다짐이 실제 행동으로 이어지도록 돕는 장치가 필요합니다(‘독서 후 계획’ 참고).</li>
+<li><strong>질문과 생각의 변화는 오히려 줄었습니다.</strong> 물음표가 있는 글은 14%에서 11%로, 생각이 바뀌었다고 쓴 글은 3%에서 2%로 줄었습니다. 다른 책·영상과 잇는 글(4→3%)도 줄었습니다. ‘읽고 묻기’는 수업에서 일부러 시켜야 자라는 활동입니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>글 속 표현을 규칙으로 찾은 수라서 실제 활동보다 적게 또는 많게 잡혔을 수 있습니다.</li><li>2025년 2학기는 글 수가 적고(1,322편) 학기 성격이 달라, 1학기끼리 비교하는 것이 안전합니다.</li><li>‘보고 싶은 집단’을 바꾸면 학년·교과별로 다른 모습이 보입니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>내 독후감에서 ‘계획’ 문장을 찾아, 2주 안에 확인할 수 있는 행동으로 바꿔 써 보세요.</li><li>책을 읽고 생긴 질문 하나를 실험이나 자료 조사로 이어 가려면 무엇이 필요할까요?</li></ul></div></div></div>
 <div class="ctl"><label for="seg">보고 싶은 집단</label><select id="seg"></select></div>
 <div class="key"><span><i style="border:3px solid #111;border-radius:50%"></i>2025년 1학기</span><span><i style="background:#9a9a9a;border-radius:50%"></i>2025년 2학기</span><span><i style="background:#111;border-radius:50%"></i>2026년 1학기</span><span><i style="background:var(--red);border-radius:50%"></i>2026년 1학기 (3%p 넘게 증가)</span></div>
 <div id="acts" style="margin-top:20px"></div><p class="cap" style="margin-top:14px">글 속 표현을 규칙으로 찾은 수입니다. 물음표가 있는 글 가운데 학생 자신의 질문은 열에 여섯 정도였습니다. 실험 경험은 책을 읽기 전의 일일 수 있습니다.</p><p class="cap" id="segn" style="margin-top:14px"></p>
 
 <details><summary>숫자 표로 보기</summary><div class="tw"><table id="atab"></table></div></details></div></section></div>
 <div data-rl-page="s6" data-rl-tab="lib" data-rl-title="18권 비교" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>18권 비교</span></div><section id="s6" class="alt"><div class="w"><h2>18권의 키워드와 활동 찾아보기</h2>
-<p class="lead">세 학기 모두 4편 이상 기록된 18권입니다. 글에 자주 나온 낱말과 학기별 활동을 볼 수 있습니다.</p>
+<p class="lead">세 학기 모두 4편 이상 기록된 18권입니다. 글에 자주 나온 낱말과 학기별 활동을 볼 수 있습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>수학·물리 교양서에서 계획 글이 늘었습니다.</strong> ‘앞으로의 계획’으로 보면 『미적분의 쓸모』 7편 중 2편 → 11편 중 6편, 『모든 순간의 물리학』 12편 중 0편 → 13편 중 4편, 『미적분으로 바라본 하루』 14편 중 0편 → 7편 중 3편입니다.</li>
+<li><strong>같은 책도 읽히는 방식이 바뀝니다.</strong> 『침묵의 봄』은 2025년 1학기에 계획 글이 31편 중 7편이었지만 2026년에는 7편 중 0편이고, 대신 실험·탐구와 자료 찾기가 한 편씩 나왔습니다. 『화학으로 이루어진 세상』은 실험·탐구가 16편 중 0편에서 7편 중 4편으로 늘었습니다.</li>
+<li><strong>낱말에서 수업 질문을 뽑을 수 있습니다.</strong> 『침묵의 봄』 글에는 생태계·살충제·책임·균형이 자주 나옵니다. 학생이 이미 붙잡은 낱말로 발문을 만들면 토론이 쉽게 열립니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>책 한 권의 학기별 글은 4~31편으로 적습니다. 한두 편 차이는 우연일 수 있으니 ‘어떤 활동이 가능한 책인가’를 보는 자료로 쓰세요.</li><li>요약 문장은 AI가 쓴 초안입니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>내가 읽은 책을 골라, 자주 나온 낱말 두 개를 이어 질문 하나를 만들어 보세요.</li><li>실험·탐구 글이 한 편도 없는 책이라면, 그 책으로 할 수 있는 작은 실험은 무엇일까요?</li></ul></div></div></div>
 <div class="ctl"><label for="bsel">책 고르기</label><select id="bsel"></select><button id="prev">이전 책</button><button id="next">다음 책</button></div>
 <div id="book"></div>
 <h3 style="margin-top:60px;font-size:1.5rem">활동 하나로 18권 견주기</h3>
@@ -672,4 +706,60 @@ window.addEventListener('hashchange', () => showSitePage(true));
 showSitePage();
 
 </script>
+
+<script>
+(function(){
+  const bar=document.querySelector('.read-link-bar');
+  const sc=document.querySelector('.rl-shortcuts');
+  function setBar(){
+    const h=bar?bar.offsetHeight:0;
+    document.documentElement.style.setProperty('--rl-bar-h',h+'px');
+    const reading=document.getElementById('reading');
+    const extra=(sc&&reading&&!reading.hidden)?sc.offsetHeight:0;
+    document.documentElement.style.scrollPaddingTop=(h+extra+10)+'px';
+  }
+  window.addEventListener('resize',setBar);window.addEventListener('hashchange',()=>requestAnimationFrame(setBar));
+  setBar();
+  const F=[['rl-question','1. 과학기술 분야에서 품은 나만의 질문',150],['rl-reason','1-1. 질문을 하게 된 이유',800],['rl-career','2. 진로와 관련해 의미 있었던 학습 경험과 교내 활동',1500],['rl-experience','3. 경험',800],['rl-plan','4. 희망 진로와 KAIST 진학 후 계획',800]];
+  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const expType=()=>{const e=document.getElementById('rl-experience-type');return e?e.value:'공동체를 위해 노력한 경험과 배운 점'};
+  function field(id,title,max,grow){
+    const t=v(id);const label=id==='rl-experience'?title+' ('+expType()+')':title;
+    return '<section class="kf" style="flex:'+grow+'"><h2>'+esc(label)+'<small>'+(t?t.length+' / ':'')+max.toLocaleString()+'자 이내</small></h2>'+(t?'<div class="kt">'+esc(t)+'</div>':'<div class="kl"></div>')+'</section>';
+  }
+  function head(sub){return '<div class="top"><h1>KAIST 자기소개서 작성 연습<br><small style="font-size:12pt;font-weight:500">질문의 힘 · '+sub+'</small></h1><span>학번 __________ 이름 __________</span></div>'}
+  function books(){
+    const t=v('rl-books');const rows=t?t.split(/\n+/).filter(Boolean).slice(0,3):[];
+    let r='';for(let i=0;i<3;i++){const c=rows[i]?esc(rows[i]):'';r+='<tr><td style="height:52mm">'+(i+1)+'</td><td>'+c+'</td><td></td></tr>'}
+    return '<section class="kf" style="flex:1"><h2>독서이력 <small>3권 이내 · 제목 / 저자 / 출판사 · 읽은 계기, 생각의 변화, 후속 행동</small></h2><table><thead><tr><th style="width:8%">번호</th><th style="width:52%">책 제목 / 저자 / 출판사</th><th>읽은 계기 · 생각의 변화 · 후속 행동</th></tr></thead><tbody>'+r+'</tbody></table></section>';
+  }
+  function pages(){
+    return ['<article class="rl-print-page rl-kaist-page">'+head('1/4')+field('rl-question',F[0][1],150,1)+field('rl-reason',F[1][1],800,4)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('2/4')+field('rl-career',F[2][1],1500,1)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('3/4')+field('rl-experience',F[3][1],800,1)+field('rl-plan',F[4][1],800,1)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('4/4')+books()+'<p style="font-size:9.5pt">분량은 공백 포함 기준입니다. 제출용은 해당 모집연도·전형의 공고와 양식을 따르세요.</p></article>'].join('');
+  }
+  const pb=document.getElementById('kaist-print');
+  if(pb)pb.addEventListener('click',()=>{
+    const root=document.getElementById('rl-print-root');const box=document.getElementById('kaist-pages');
+    box.innerHTML=pages();root.replaceChildren(...Array.from(box.children,n=>n.cloneNode(true)));
+    document.documentElement.classList.add('rl-printing');window.print();
+  });
+  const db=document.getElementById('kaist-download');
+  if(db)db.addEventListener('click',()=>{
+    const sec=(t,max,val,extra)=>'<h2>'+esc(t)+(extra?' ('+esc(extra)+')':'')+' <span style="font-size:10pt;font-weight:normal">('+max.toLocaleString()+'자 이내)</span></h2><table width="100%" border="1" cellspacing="0" cellpadding="8"><tr><td style="height:'+(val?'auto':Math.round(max/10)+'pt')+';white-space:pre-wrap">'+(val?esc(val).replace(/\n/g,'<br>'):'&nbsp;')+'</td></tr></table>';
+    let body='<h1>KAIST 자기소개서 작성 연습 (질문의 힘)</h1><p>학번: ________ &nbsp; 이름: ________</p>';
+    F.forEach(([id,t,max])=>{body+=sec(t,max,v(id),id==='rl-experience'?expType():'')});
+    const b=v('rl-books').split(/\n+/).filter(Boolean);let rows='';for(let i=0;i<3;i++)rows+='<tr><td>'+(i+1)+'</td><td style="height:60pt">'+(b[i]?esc(b[i]):'&nbsp;')+'</td><td>&nbsp;</td></tr>';
+    body+='<h2>독서이력 (3권 이내)</h2><table width="100%" border="1" cellspacing="0" cellpadding="8"><tr><th>번호</th><th>책 제목 / 저자 / 출판사</th><th>읽은 계기 · 생각의 변화 · 후속 행동</th></tr>'+rows+'</table><p style="font-size:9pt">분량은 공백 포함 기준입니다. 제출용은 해당 모집연도·전형의 공고와 양식을 따르세요.</p>';
+    const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>KAIST 자기소개서 작성 연습</title><style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt}h1{font-size:16pt}h2{font-size:12pt;margin-top:14pt}table{border-collapse:collapse}</style></head><body>'+body+'</body></html>';
+    const blob=new Blob(['\ufeff',html],{type:'application/msword'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KAIST_자기소개서_작성연습.doc';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  });
+})();
+</script>
+<button type="button" class="rl-totop" id="rl-totop" aria-label="맨 위로"><span aria-hidden="true">▲</span>위로</button>
+<script>(function(){const b=document.getElementById("rl-totop");const f=()=>b.classList.toggle("on",scrollY>500);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const h=document.querySelector(".read-link-bar a,h1");});})();</script>
 </body></html>
