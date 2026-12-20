@@ -682,6 +682,100 @@ body.scrolled .sitebar{box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(27,3
 .qb-link a{color:var(--accent-2);font-weight:600;}
 @media (max-width:860px){ .qb-list{grid-template-columns:1fr;} .tc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .tc-link2 .tile b{display:inline;font-size:inherit;color:var(--ink);font-family:inherit;font-weight:700;margin:0;letter-spacing:0;}
+
+/* ---------- 탐구 실험실 ---------- */
+.lab-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lab-flow a{display:flex;flex-direction:column;gap:3px;height:100%;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-2);border-radius:10px;padding:10px 12px;transition:border-color .12s,transform .12s}
+.lab-flow a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.lab-flow li.here a{border-top-color:var(--accent);background:var(--accent-soft)}
+.lab-flow span{font-size:11.5px;color:var(--accent-2);font-weight:600}
+.lab-flow li.here span{color:var(--accent)}
+.lab-flow b{font-size:14px;line-height:1.35}
+.lab-flow small{font-size:11.5px;color:var(--ink-dim);line-height:1.45}
+.lab-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.lab-ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lab-ask textarea{flex:1 1 320px;min-height:64px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.lab-ask .btn{align-self:flex-end}
+.lab-guess{font-size:13.5px;color:var(--ink-dim);margin:10px 0 0;min-height:1.2em}
+.lab-guess b{color:var(--accent)}
+.lab-types{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.lab-type-btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;border-radius:999px;cursor:pointer}
+.lab-type-btn small{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink-dim);margin-left:4px;font-size:11px}
+.lab-type-btn:hover{border-color:var(--accent)}
+.lab-type-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lab-type-btn[aria-pressed="true"] small{color:var(--accent-ink);opacity:.85}
+.lab-out{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.lab-out[hidden]{display:none!important}
+.lab-out h3{font-size:16px;margin:0 0 6px}
+.lab-out p{margin:0 0 10px;font-size:14px;line-height:1.6}
+.lab-out ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.6}
+.lab-out .ex{background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.lab-out .ex h4{margin:0 0 6px;font-size:12.5px;color:var(--ink-dim);font-weight:600}
+.lab-out .ex li{margin-bottom:6px}
+.lab-out .ex .bk{display:block;font-size:11.5px;color:var(--accent-2);font-weight:600}
+.lab-go{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.lab-go a,.lab-go button{font:inherit;font-size:13px;font-weight:600;text-decoration:none;color:var(--accent-2);background:var(--accent-2-soft);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.lab-go a:hover,.lab-go button:hover{filter:brightness(.96)}
+.sim-card .st{font-size:11px;padding:4px 9px;border-radius:999px;white-space:nowrap;font-weight:600}
+.st.open{background:var(--accent-2-soft);color:var(--accent-2)}
+.st.ready{background:var(--surface-2);color:var(--ink-dim)}
+.st.dev{background:var(--accent-soft);color:var(--accent)}
+.st.plan{background:none;border:1px dashed var(--line);color:var(--ink-dim)}
+.sim-card .kind{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-dim)}
+.sim-card.hi{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.sim-card .bks{font-size:12.5px;color:var(--ink);line-height:1.5}
+.sim-card .bks i{font-style:normal;color:var(--ink-dim);font-size:11.5px;margin-right:4px}
+.lab-me{font-size:13.5px;color:var(--ink-dim);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lab-me b{color:var(--ink)}
+.lab-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lab-tools .lab-box h3{margin:0 0 4px;font-size:16px}
+.lab-tools .lab-box>p{margin:0 0 12px;font-size:13.5px;color:var(--ink-dim);line-height:1.55}
+.tol-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;font-size:13px}
+.tol-grid label{display:flex;flex-direction:column;gap:4px;color:var(--ink-dim);font-weight:600}
+.tol-grid input,.tol-grid select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.tol-grid .wide{grid-column:1/-1}
+.tol-fit{display:flex;flex-wrap:wrap;gap:6px}
+.tol-fit label{flex-direction:row;align-items:center;gap:5px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.tol-res{margin-top:14px;background:var(--accent-2-soft);border-radius:10px;padding:12px 14px}
+.tol-res .big{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;color:var(--accent-2)}
+.tol-res p{margin:4px 0 0;font-size:13px;line-height:1.55}
+.tol-res .comb{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.5}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk li input{margin-top:4px;flex:none}
+.chk h4{font-size:12px;color:var(--accent-2);margin:10px 0 2px;font-weight:700}
+.chk h4:first-child{margin-top:0}
+.chk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-dim)}
+.lab-write{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lab-write ol{margin:0;padding-left:20px;font-size:14px;line-height:1.65}
+.lab-write ol li{margin-bottom:6px}
+.lab-write .eg{font-size:13.5px;line-height:1.7;background:var(--surface-2);border-radius:10px;padding:12px 14px;margin:0}
+.lab-write .eg mark{background:var(--accent-soft);color:inherit;padding:0 2px;border-radius:3px}
+.lab-recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;margin-top:16px}
+.d-lab{display:flex;flex-direction:column;gap:6px}
+.d-lab a{display:block;text-decoration:none;color:inherit;background:var(--accent-2-soft);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.d-lab a b{color:var(--accent-2)}
+.d-lab a span{display:block;font-size:12.5px;color:var(--ink-dim);margin-top:2px}
+.d-sim-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.d-sim-tbl th,.d-sim-tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.d-sim-tbl th{background:var(--surface-2);font-size:12.5px;width:34%}
+.d-mission{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
+.d-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.d-btns .btn{text-decoration:none}
+.d-btns .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.d-bklist{display:flex;flex-wrap:wrap;gap:6px}
+.d-bklist button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.d-bklist button:hover{border-color:var(--accent)}
+.mt-lab{margin-top:18px}
+@media (max-width:760px){
+  .lab-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab-out,.lab-tools,.lab-write{grid-template-columns:minmax(0,1fr)}
+  .tol-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:440px){ .tabs a{padding:7px 7px;font-size:12.5px} }
+.tol-grid input,.tol-grid select{min-width:0;width:100%}
+.lab-tools>.lab-box,.lab-write>.lab-box{min-width:0}
+@media print{ #panel-lab{display:none!important} }
 </style>
 </head>
 <body>
@@ -693,6 +787,7 @@ body.scrolled .sitebar{box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(27,3
       <li><a href="#match" data-tab="match">책 고르기</a></li>
       <li><a href="#books" data-tab="books">책 찾기</a></li>
       <li><a href="#write" data-tab="write">읽고 쓰기</a></li>
+      <li><a href="#lab" data-tab="lab">탐구 실험실</a></li>
       <li><a href="#teach" data-tab="teach">수업 자료</a></li>
     </ul>
   </div>
@@ -784,7 +879,7 @@ body.scrolled .sitebar{box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(27,3
       </div>
       <div class="stats">
         <div class="stat"><b class="mono">5</b><span>걸음</span></div>
-        <div class="stat"><b class="mono">4</b><span>활동지</span></div>
+        <div class="stat"><b class="mono">6</b><span>활동지</span></div>
         <div class="stat"><b class="mono">452</b><span>선배 질문</span></div>
       </div>
     </div>
@@ -840,6 +935,154 @@ body.scrolled .sitebar{box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(27,3
   </template>
 </section>
 
+
+
+<!-- ⑥ 탐구 실험실 -->
+<section class="panel" id="panel-lab" data-panel="lab" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <p class="eyebrow">영재학교 공학개론 · 책에서 실험으로</p>
+        <h1>탐구 실험실</h1>
+        <p class="lede">책을 읽고 생긴 질문을 시뮬레이터와 실습으로 직접 확인해 보는 곳입니다. 2026학년도 독후감 질문 가운데 <span class="mono">32.9%</span>가 기술이 작동하는 원리와 조건을 묻는 질문이었습니다. 그런 질문을 가져와 조건을 바꿔 보고, 결과를 기록하고, 다음 질문과 글로 이어 가세요.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="mono" id="lab-n-sim">7</b><span>시뮬레이터 · 실험</span></div>
+        <div class="stat"><b class="mono" id="lab-n-book">0</b><span>연결된 책</span></div>
+        <div class="stat"><b class="mono">2</b><span>기록지</span></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h2 class="cs-h">책에서 글까지, 다섯 걸음 <small>지금 있는 곳은 3단계입니다. 앞뒤 단계는 다른 탭으로 이어집니다.</small></h2>
+      <ol class="lab-flow">
+        <li><a href="#match"><span>1 · 책 고르기</span><b>읽을 책 정하기</b><small>성향 8문항으로 고르거나 책 찾기에서 직접 고릅니다.</small></a></li>
+        <li><a href="#write"><span>2 · 읽고 쓰기</span><b>질문 세우기</b><small>선배 질문을 고쳐 쓰며 나만의 질문을 만듭니다.</small></a></li>
+        <li class="here"><a href="#lab/type"><span>3 · 탐구 실험실</span><b>질문 확인하기</b><small>질문 유형에 맞는 방법으로 직접 확인합니다.</small></a></li>
+        <li><a href="#write/inquiry"><span>4 · 활동 05</span><b>탐구 기록하기</b><small>바꾼 조건, 결과, 한계, 다음 질문을 남깁니다.</small></a></li>
+        <li><a href="#lab/write"><span>5 · 글로 잇기</span><b>에세이 · 자기소개서</b><small>탐구 기록을 한 문단의 글로 옮깁니다.</small></a></li>
+      </ol>
+
+      <h2 class="cs-h" id="lab-sec-type">내 질문은 어떤 탐구로 갈까? <small>질문을 붙여 넣으면 낱말을 보고 가까운 유형을 짐작해 줍니다. 유형을 직접 골라도 됩니다.</small></h2>
+      <div class="lab-box">
+        <div class="lab-ask">
+          <textarea id="lab-q" placeholder="예: 같은 하중을 받아도 어떤 구조물은 한순간에 무너지고, 어떤 구조물은 변형만 일어난 뒤 버티는 이유는 무엇일까?"></textarea>
+          <button class="btn primary" type="button" id="lab-q-go">유형 짐작하기</button>
+        </div>
+        <p class="lab-guess" id="lab-guess" role="status"></p>
+        <div class="lab-types" id="lab-types" role="group" aria-label="질문 유형"></div>
+        <div class="lab-out" id="lab-out" hidden></div>
+      </div>
+
+      <h2 class="cs-h" id="lab-sec-sims">책과 시뮬레이터 연결 <small>카드를 누르면 연결된 책, 선배 질문, 바꿔 볼 조건, 15분 미션이 열립니다.</small></h2>
+      <p class="lab-me" id="lab-me"></p>
+      <div class="grid" id="lab-grid"></div>
+
+      <h2 class="cs-h" id="lab-sec-tools">실습 도움자료 <small>공학개론 실습(아두이노·블루투스 스피커·RC카·3D 프린팅·레이저 커팅)에서 자주 막히는 곳을 모았습니다.</small></h2>
+      <div class="lab-tools">
+        <div class="lab-box" id="tol">
+          <h3>공차 계산기</h3>
+          <p>부품끼리 끼울 구멍이나 홈을 몇 mm로 그려야 할지 계산합니다. 3D 프린터와 레이저 커터마다 오차가 다르니, 아래 출발값으로 시험편을 먼저 뽑아 확인하세요.</p>
+          <div class="tol-grid">
+            <label>만드는 방법
+              <select id="tol-proc">
+                <option value="fdm">3D 프린팅 (FDM, 노즐 0.4mm)</option>
+                <option value="laser">레이저 커팅 (MDF · 아크릴)</option>
+              </select>
+            </label>
+            <label>모양
+              <select id="tol-shape">
+                <option value="hole">둥근 구멍 (축 · 목다보 · 볼트)</option>
+                <option value="slot">사각 홈 (판 끼우기 · 탭)</option>
+              </select>
+            </label>
+            <label>끼울 부품의 실제 치수 (mm)
+              <input id="tol-size" type="number" step="0.01" min="0.5" value="3.00">
+            </label>
+            <label id="tol-kerf-l">레이저 커프 (mm)
+              <input id="tol-kerf" type="number" step="0.01" min="0" max="0.5" value="0.15">
+            </label>
+            <div class="wide"><span style="font-size:13px;color:var(--ink-dim);font-weight:600">끼우는 정도</span>
+              <div class="tol-fit" id="tol-fit" style="margin-top:5px">
+                <label><input type="radio" name="tol-fit" value="loose">헐겁게 (돌아가야 함)</label>
+                <label><input type="radio" name="tol-fit" value="slide" checked>손으로 끼움 (빼고 끼우기)</label>
+                <label><input type="radio" name="tol-fit" value="press">꽉 끼움 (안 빠져야 함)</label>
+              </div>
+            </div>
+          </div>
+          <div class="tol-res" id="tol-res" aria-live="polite"></div>
+        </div>
+        <div class="lab-box">
+          <h3>디버깅 일지 <span class="pill">활동 06</span></h3>
+          <p>시제품이 작동하지 않을 때 ‘증상 → 의심한 원인 → 확인 방법 → 고친 방법’ 순서로 적습니다. 2026학년도 팀 프로젝트에서 가장 많이 쌓인 경험이 디버깅이었습니다. 적어 두면 같은 문제를 다시 겪지 않고, 기록 자체가 문제 해결 과정의 근거가 됩니다.</p>
+          <ol class="chk" style="list-style:decimal;padding-left:18px;gap:3px">
+            <li>증상을 ‘안 돼요’가 아니라 관찰한 그대로 씁니다. (예: 전원을 넣으면 왼쪽 바퀴만 돈다)</li>
+            <li>원인 후보를 두 개 이상 세우고, 하나씩만 바꿔 확인합니다.</li>
+            <li>고친 뒤에는 다음 설계에서 미리 막을 방법을 한 줄로 남깁니다.</li>
+          </ol>
+          <div class="lab-go" style="margin-top:12px"><a href="#write/debug">디버깅 일지 쓰기 →</a></div>
+        </div>
+        <div class="lab-box">
+          <h3>납땜 점검표</h3>
+          <p>블루투스 스피커·RC카 기판을 납땜할 때 차례대로 확인합니다. 체크 표시는 이 화면에서만 쓰고 저장되지 않습니다.</p>
+          <ul class="chk" id="chk-solder"></ul>
+          <div class="chk-foot"><span id="chk-solder-n"></span><button class="btn ghost" type="button" data-reset="chk-solder">모두 지우기</button></div>
+        </div>
+        <div class="lab-box">
+          <h3>배선 · 전원 확인표</h3>
+          <p>코드는 맞는데 움직이지 않을 때 먼저 볼 곳입니다. 위에서부터 확인하세요.</p>
+          <ul class="chk" id="chk-wire"></ul>
+          <div class="chk-foot"><span id="chk-wire-n"></span><button class="btn ghost" type="button" data-reset="chk-wire">모두 지우기</button></div>
+        </div>
+        <div class="lab-box" style="grid-column:1/-1">
+          <h3>시뮬레이션과 실제는 어디서 달라질까</h3>
+          <p>시뮬레이터에서 된 것이 실물에서 안 되는 일은 흔합니다. 탐구 기록지의 ‘한계’ 칸에 아래 가운데 무엇이 해당하는지 적어 보세요. 이 차이를 줄이는 일이 심투리얼(sim-to-real)입니다.</p>
+          <div class="tbl-wrap"><table class="d-sim-tbl">
+            <thead><tr><th>차이</th><th>시뮬레이터에서는</th><th>실물에서는</th></tr></thead>
+            <tbody>
+              <tr><th>센서 잡음</th><td>값이 깨끗하게 들어온다</td><td>값이 떨리고, 주변 빛·진동·소음이 끼어든다</td></tr>
+              <tr><th>지연</th><td>명령하면 바로 움직인다</td><td>통신·모터 반응에 시간이 걸린다</td></tr>
+              <tr><th>마찰 · 유격</th><td>부품이 정확히 맞물린다</td><td>헛돌거나 걸리고, 기어 사이에 틈이 있다</td></tr>
+              <tr><th>공차</th><td>치수가 그린 그대로다</td><td>3D 프린팅·레이저 커팅마다 치수가 조금씩 다르다</td></tr>
+              <tr><th>전원</th><td>전압이 늘 일정하다</td><td>모터가 돌 때 전압이 떨어지고, 배터리가 닳는다</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <h2 class="cs-h" id="lab-sec-write">탐구를 글로 잇기 <small>탐구 기록지(활동 05)의 마지막 칸을 에세이·자기소개서 문단으로 옮기는 방법입니다.</small></h2>
+      <div class="lab-write">
+        <div class="lab-box">
+          <h3 style="margin:0 0 8px;font-size:16px">네 문장 틀</h3>
+          <ol>
+            <li><b>출발</b> · 책의 어느 대목에서 어떤 질문이 생겼는가</li>
+            <li><b>방법</b> · 그 질문을 확인하려고 무엇을, 어떻게 바꿔 보았는가</li>
+            <li><b>결과</b> · 무엇을 알게 되었고, 예상과 달랐던 점이나 실패는 무엇인가</li>
+            <li><b>다음</b> · 그래서 지금 품고 있는 다음 질문이나 해 볼 일은 무엇인가</li>
+          </ol>
+          <p style="font-size:13.5px;color:var(--ink-dim);margin:12px 0 0;line-height:1.6">자기소개서에 쓸 때는 활동 이름보다 <b style="color:var(--ink)">내가 바꾼 조건과 알게 된 것</b>을 쓰세요. 시뮬레이터 결과는 실제와 다를 수 있다는 점도 한 줄 밝히면 글이 더 정직하고 단단해집니다. 하지 않은 일을 한 것처럼 쓰지 않습니다.</p>
+          <div class="lab-go" style="margin-top:12px"><a href="#write/inquiry">탐구 기록지 쓰기 →</a><a href="#write/record">독서활동 기록 쓰기 (활동 04) →</a></div>
+        </div>
+        <div class="lab-box">
+          <h3 style="margin:0 0 8px;font-size:16px">예시 문단 <span class="pill">설명용으로 지어 쓴 글</span></h3>
+          <p class="eg"><mark>『구조: 구조물은 왜 무너지지 않는가』를 읽고</mark>, 같은 하중을 받아도 어떤 구조물은 한순간에 무너지고 어떤 구조물은 휘기만 하고 버티는 까닭이 궁금했다. <mark>이를 확인하려고</mark> 아이스크림 막대로 길이가 같은 다리 두 개를 만들어 하나는 삼각형으로, 하나는 사각형으로 부재를 배치하고, 가운데에 추를 하나씩 더 올리며 처짐을 쟀다. <mark>그 결과</mark> 사각형 다리는 추 네 개에서 옆으로 찌그러지며 갑자기 무너졌지만, 삼각형 다리는 일곱 개까지 조금씩 휘다가 이음부부터 벌어졌다. 접착 상태가 고르지 않아 두 번째 실험에서는 결과가 달랐다는 점은 한계로 남았다. <mark>이제는</mark> 오래된 다리처럼 하중이 수없이 되풀이될 때 이음부가 어떻게 약해지는지 알아보고 싶다.</p>
+        </div>
+      </div>
+
+      <h2 class="cs-h" id="lab-sec-teacher">선생님께 <small>이 탭을 수업에 쓰실 때 알아 두실 점입니다.</small></h2>
+      <div class="note-box">
+        <ul>
+          <li><b style="color:var(--ink)">시뮬레이터 주소</b>: 주소가 아직 없는 카드는 ‘주소 넣기 전’으로 보입니다. HTML 파일 안 <code>LAB_LINKS</code>에 주소를 넣으면 ‘시뮬레이터 열기’ 버튼이 바로 살아납니다.</li>
+          <li><b style="color:var(--ink)">미션은 초안</b>입니다. 바꿔 볼 조건과 15분 미션은 각 시뮬레이터의 실제 기능에 맞게 <code>LAB_SIMS</code>에서 고쳐 쓰세요. 선배 질문은 사이트에 실린 질문 원문을 그대로 불러옵니다.</li>
+          <li><b style="color:var(--ink)">제출과 모아보기</b>: 탐구 기록지(활동 05)와 디버깅 일지(활동 06)도 다른 활동지처럼 제출 파일로 저장되고, 「수업 자료 › 제출물 모아보기」에서 함께 모아 볼 수 있고, 세특 근거 메모의 ‘자신만의 질문’·‘탐구·프로젝트’ 칸에도 들어갑니다.</li>
+          <li><b style="color:var(--ink)">기록과 세특</b>: 기록지의 ‘바꾼 조건 · 결과 · 한계 · 다음 질문’은 구체적인 문제 해결 과정을 서술하는 근거가 됩니다. 성향 캐릭터와 학생 별점은 세특에 쓰지 않습니다.</li>
+          <li><b style="color:var(--ink)">질문 유형 짐작</b>은 낱말만 보고 하는 것이라 자주 빗나갑니다. 학생이 유형을 직접 고르는 과정 자체를 활동으로 쓰셔도 좋습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</section>
 
 <!-- ④ 수업 자료 (교사용) -->
 <section class="panel" id="panel-teach" data-panel="teach" hidden>
@@ -1102,7 +1345,7 @@ function bookDetail(title){
   const fields = nb ? nb.f : (ob.tags||[]);
   const kws = ob && nb ? (ob.tags||[]) : [];
   const tags = fields.length ? `<div class="d-section"><h4>분야</h4><div class="d-tags">${fields.map(t=>`<span class="pill field">${esc(t)}</span>`).join('')}</div>${kws.length ? `<p class="d-sub">2026 독후감 주제어</p><div class="d-tags">${kws.map(t=>`<span class="pill kw">${esc(t)}</span>`).join('')}</div>` : ''}</div>` : '';
-  openDialog(title, author, coverBlock(title) + jump + note + stats + intro + ob26 + qsHTML + dq + qt + tags + ((n=>n ? `<p class="src qb-link"><a href="#teach/bank" data-qb="${esc(title)}">선생님용 · 이 책으로 만든 서술형 문항 ${n}개 보기 →</a></p>` : '')(QBANK.filter(x=>x.t===title).length)));
+  openDialog(title, author, coverBlock(title) + jump + note + stats + intro + ob26 + qsHTML + dq + qt + tags + ((n=>n ? `<p class="src qb-link"><a href="#teach/bank" data-qb="${esc(title)}">선생님용 · 이 책으로 만든 서술형 문항 ${n}개 보기 →</a></p>` : '')(QBANK.filter(x=>x.t===title).length)) + (typeof labForBook==='function' ? labForBook(title) : ''));
   dialog.querySelectorAll('.d-jump a').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); const el = document.getElementById(a.dataset.j); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }));
   return true;
 }
@@ -1326,7 +1569,69 @@ const ACTS = [
     ['기록 내용','책의 핵심 내용을 자신의 삶이나 일상과 관련지어 쓰고, 미래를 준비하기 위한 진로를 구체화했다.','책의 내용을 자신의 삶이나 일상과 관련지어 썼다.','줄거리 요약과 짧은 느낌에 그쳤다.'],
     ['질문','세 가지 조건 중 하나 이상을 담은 질문을 두 개 이상 썼다.','조건을 담은 질문이 하나다.','조건이 없는 막연한 질문이다.']
   ]
+},
+{
+  id:'inquiry', no:'05', lab:true, title:'책 속 질문, 실험으로 확인하기', sub:'탐구 기록지 · 탐구 실험실과 함께',
+  book:'직접 고른 책', bookBy:'탐구 실험실의 시뮬레이터 · 실험', time:'1~2차시',
+  read:'읽은 책에서 질문이 생긴 대목 · 탐구 실험실에서 고른 시뮬레이터나 실험',
+  goal:'책을 읽고 생긴 질문을 확인할 수 있는 조건으로 바꾸고, 조건을 하나씩 바꿔 가며 결과를 기록해 결론과 한계, 다음 질문을 말할 수 있다.',
+  sections:[
+    {h:'출발 질문', d:'책의 어느 대목에서 질문이 생겼는지 먼저 적습니다.', fields:[
+      {id:'book', type:'book', label:'읽은 책'},
+      {id:'from', type:'area', rows:3, label:'질문이 생긴 대목', hint:'쪽수나 장 제목, 그 대목의 내용을 내 말로 짧게 적으세요. 책 문장을 길게 옮기지 않습니다.'},
+      {id:'q', type:'area', rows:2, label:'나의 질문'},
+      {id:'qtype', type:'choice', label:'이 질문의 유형', opts:['기술적 탐구','사회·제도·정책','미래 전망','윤리·가치 판단','자기성찰·진로']}
+    ]},
+    {h:'탐구 설계', fields:[
+      {id:'sim', type:'line', label:'쓸 시뮬레이터 · 실험', hint:'탐구 실험실 카드에서 고르거나, 직접 만든 실험을 적으세요.'},
+      {id:'hyp', type:'area', rows:3, label:'나의 예상(가설)', hint:'“○○을 △△로 바꾸면 □□할 것이다. 왜냐하면 …” 꼴로 씁니다.'},
+      {id:'plan', type:'rows', n:1, cols:['바꿀 조건 (하나)','그대로 둘 조건','관찰·측정할 것'], label:'조건 정하기'}
+    ]},
+    {h:'실행 기록', d:'조건을 한 번에 하나만 바꾸며 세 번 이상 기록합니다.', fields:[
+      {id:'trials', type:'rows', n:4, cols:['바꾼 조건 (값)','관찰한 결과','눈에 띈 점'], label:'시도별 기록'}
+    ]},
+    {h:'결론과 다음 질문', fields:[
+      {id:'result', type:'area', rows:3, label:'예상이 맞았나요? 기록에서 근거를 들어 쓰세요.'},
+      {id:'limit', type:'area', rows:3, label:'한계', hint:'시뮬레이터와 실제가 다를 수 있는 점(센서 잡음, 지연, 마찰, 공차, 전원)이나 실험 방법의 아쉬운 점을 적으세요.'},
+      {id:'next', type:'line', label:'이 탐구가 남긴 다음 질문'}
+    ]},
+    {h:'글로 옮기기', d:'탐구 실험실의 ‘네 문장 틀’(출발 → 방법 → 결과 → 다음)로 한 문단을 씁니다. 에세이나 자기소개서의 재료가 됩니다.', fields:[
+      {id:'para', type:'record', rows:7, max:500, label:'탐구 한 문단 (500자 안팎)'}
+    ]}
+  ],
+  rubric:[
+    ['질문과 설계','책의 특정 대목에서 출발한 질문을 확인 가능한 조건으로 바꾸고, 바꿀 조건과 그대로 둘 조건을 분명히 정했다.','질문과 실험은 이어지지만, 조건을 정하는 과정이 불분명하다.','질문과 실험의 관계가 드러나지 않는다.'],
+    ['수행과 기록','조건을 하나씩 바꿔 세 번 이상 기록하고, 결과를 구체적으로 적었다.','기록이 있으나 횟수나 구체성이 부족하다.','기록이 거의 없다.'],
+    ['결론과 한계','기록을 근거로 결론을 내리고, 시뮬레이션의 한계와 다음 질문을 제시했다.','결론은 있으나 근거나 한계 인식이 약하다.','결론이 기록과 맞지 않거나 없다.'],
+    ['글로 잇기','네 문장 틀에 맞춰 출발·방법·결과·다음이 드러나는 문단을 썼다.','문단은 있으나 일부 요소가 빠졌다.','문단을 쓰지 않았거나 활동 나열에 그쳤다.']
+  ]
+},
+{
+  id:'debug', no:'06', lab:true, title:'디버깅 일지', sub:'증상 → 의심한 원인 → 확인 → 수정',
+  book:'팀 프로젝트 · 실습', bookBy:'아두이노 · 블루투스 스피커 · RC카 · 3D 프린팅', time:'실습 중 수시',
+  read:'해당 없음 · 실습하다가 문제가 생길 때마다 이어서 씁니다',
+  goal:'작동하지 않는 시제품의 증상을 관찰한 그대로 적고, 원인 후보를 하나씩 확인해 고친 과정과 재발 방지책을 설명할 수 있다.',
+  sections:[
+    {h:'프로젝트', fields:[
+      {id:'proj', type:'line', label:'프로젝트 · 시제품 이름'},
+      {id:'role', type:'line', label:'팀에서 내가 맡은 일'}
+    ]},
+    {h:'문제 기록', d:'‘안 돼요’ 대신 관찰한 그대로 씁니다. 원인 후보는 하나씩만 바꿔 확인합니다.', fields:[
+      {id:'log', type:'rows', n:4, cols:['증상 (무엇이 어떻게)','의심한 원인','확인 방법 · 결과','고친 방법'], label:'문제별 기록'}
+    ]},
+    {h:'돌아보기', fields:[
+      {id:'hard', type:'area', rows:3, label:'가장 오래 걸린 문제와, 결국 밝혀진 원인'},
+      {id:'learn', type:'area', rows:3, label:'다음 설계에서 이 문제를 미리 막을 방법', hint:'예: 커넥터에 극성 표시, 공차 시험편 먼저 출력, 전원 분리'},
+      {id:'q', type:'line', label:'아직 풀리지 않은 질문'}
+    ]}
+  ],
+  rubric:[
+    ['문제 기술','증상을 관찰 가능한 사실로 구체적으로 적었다.','증상은 적었으나 막연한 표현이 섞였다.','‘안 된다’ 수준에 그쳤다.'],
+    ['원인 확인','원인 후보를 세우고 하나씩 바꿔 확인한 과정이 드러난다.','확인 과정이 일부만 드러난다.','고친 결과만 있고 과정이 없다.'],
+    ['재발 방지','다음 설계에 반영할 구체적인 방법을 제시했다.','방법이 막연하다.','돌아보기가 없다.']
+  ]
 }
+
 ];
 const ACT_BY = Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const ACT_APP = 'gonghak-reading-activity';
@@ -1515,7 +1820,7 @@ const ActView = (function(){
     st = store.get('gr_act_' + id) || {answers:{}, savedAt:null};
     st.answers = st.answers || {};
     const who = store.get('gr_student') || {no:'', name:''};
-    root.innerHTML = `<a class="act-back" href="#write">← 읽고 쓰기</a>
+    root.innerHTML = `<a class="act-back" href="#write">← 읽고 쓰기</a>${a.lab ? ' <a class="act-back" href="#lab" style="margin-left:12px">← 탐구 실험실</a>' : ''}
       <div class="act-head"><p class="eyebrow">활동 ${a.no} · ${esc(a.time)}</p><h2>${esc(a.title)}</h2>
       <div class="act-meta"><span class="pill field">${esc(a.book)}</span><span class="pill">${esc(a.bookBy)}</span></div>
       <p class="act-goal"><b>목표</b> · ${esc(a.goal)}</p>
@@ -1650,7 +1955,10 @@ const Collect = (function(){
       if(sop.q_main){ q = sop.q_main; qFrom = '포트폴리오'; }
       else if(recQ){ q = recQ.q; qFrom = '활동 04'; }
       else { const r = sopBooks.find(r=>r[2]); if(r){ q = r[2]; qFrom = '포트폴리오(책 질문)'; } }
-      const inq = [sop.p_what, sop.p_how, sop.p_result].filter(Boolean).join(' / ');
+      const iq = S.inquiry?.answers || {}, dg = S.debug?.answers || {};
+      if(!q && iq.q){ q = iq.q; qFrom = '활동 05 탐구'; }
+      if(iq.book && !books.includes(iq.book)) books.push(iq.book);
+      const inq = [sop.p_what, sop.p_how, sop.p_result, iq.q && ('[탐구] ' + [iq.sim, iq.result].filter(Boolean).join(' → ')), dg.proj && ('[디버깅] ' + [dg.proj, dg.hard].filter(Boolean).join(' — '))].filter(Boolean).join(' / ');
       const acts = Object.keys(S).map(a=>a==='sop' ? '포트폴리오' : '활동 ' + ACT_BY[a].no).sort().join(', ');
       return {no:p.no, name:p.name, books:books.join(', '), q, qFrom, why:sop.q_why||'', inq, team:sop.together||'', record:rec.text||'', career:sop.career||'', acts};
     });
@@ -1972,6 +2280,7 @@ const Match = (function(){
       ${bookCard(r, 0, 'top')}
       <div class="mt-pair">${bookCard(r, 1, 'with')}${bookCard(r, 2, 'with')}</div>
       ${r.main[3] ? bookCard(r, 3, 'hard') : ''}
+      ${typeof labForType==='function' ? labForType(r.type) : ''}
       <div class="mt-actions">
         <a class="btn primary" href="#match" id="mt-again">다시 하기</a>
         <button type="button" class="btn" id="mt-copy">결과 링크 복사</button>
@@ -2500,9 +2809,296 @@ const QB = (function(){
   });
 })();
 
+/* ---------- ⑥ 탐구 실험실 ---------- */
+/* 선생님이 고치는 곳 ①: 시뮬레이터 주소. 비워 두면 카드에 '주소 넣기 전'으로 보입니다. */
+const LAB_LINKS = {
+  pai:      'https://qksrhrrltnf-ctrl.github.io/physical-ai-lab/',
+  semi:     '',
+  logic:    '',
+  arduino:  '',
+  robotarm: '',
+  automata: '',
+  truss:    ''
+};
+/* 선생님이 고치는 곳 ②: 시뮬레이터 카드. st = ready(주소만 넣으면 됨) / dev(만드는 중) / plan(만들 예정)
+   qs: [책 제목, 그 책의 선배 질문 번호(0부터)] — 질문 원문은 사이트 데이터에서 불러옵니다. */
+const LAB_SIMS = [
+  {id:'pai', name:'피지컬AI 실습실', kind:'AI · 신경망 · 자율주행', st:'ready', ax:['D','S'],
+   desc:'점을 찍어 작은 신경망을 직접 가르치고, 자율주행 신경망을 지도·모방·강화학습으로 학습시켜 봅니다.',
+   books:['미래를 바꾼 아홉 가지 알고리즘','생성형 AI, 너 때는 말이야','인간이 초대한 대형 참사','파이썬으로 만드는 인공지능'],
+   qs:[['미래를 바꾼 아홉 가지 알고리즘',0],['생성형 AI, 너 때는 말이야',0],['인간이 초대한 대형 참사',1]],
+   vary:['가르치는 점(데이터)의 수와 위치','한쪽 종류만 많이 넣기','학습 방식(지도 · 모방 · 강화)'],
+   see:['신경망이 그린 경계','틀리게 판단하는 곳','학습 방식에 따른 주행 결과'],
+   mission:'‘30초 체험’에서 ‘불량’ 점을 한쪽 구석에만 몰아 넣고 학습시킨 뒤, 점이 없는 곳을 신경망이 어떻게 판단하는지 보세요. 데이터가 치우치면 판단이 어떻게 치우치는지를 『미래를 바꾼 아홉 가지 알고리즘』 선배 질문과 이어 정리하세요.'},
+  {id:'semi', name:'반도체 공정 시뮬레이터', kind:'반도체 설계 · 제작 공정', st:'ready', ax:['F','D'],
+   desc:'반도체 칩이 설계에서 웨이퍼 위의 칩이 되기까지의 공정을 차례로 진행해 봅니다. 기본과정과 심화과정이 있습니다.',
+   books:['칩 워','공학의 미래','반도체 제국의 미래'],
+   qs:[['공학의 미래',0],['칩 워',1]],
+   vary:['공정 단계의 순서','회로 선폭(미세화 단계)','웨이퍼에 생기는 결함 수'],
+   see:['칩 크기와 웨이퍼 한 장의 칩 수','수율(쓸 수 있는 칩의 비율)','순서를 바꿨을 때 생기는 문제'],
+   mission:'공정을 처음부터 끝까지 한 번 진행한 뒤, 한 단계를 빼거나 순서를 바꿔 어떤 문제가 생기는지 기록하세요. 그리고 『공학의 미래』 선배 질문(발열 · 전력 누수)에 시뮬레이터가 답해 주는 부분과 답하지 못하는 부분을 나눠 적으세요.'},
+  {id:'logic', name:'논리회로 → PCB 설계실', kind:'논리 게이트 · 회로 설계', st:'ready', ax:['D','P'],
+   desc:'논리 게이트를 이어 회로를 만들고 시뮬레이션한 뒤, 그 회로가 PCB 설계로 바뀌는 과정을 봅니다.',
+   books:['미래를 바꾼 아홉 가지 알고리즘','칩 워','처음 읽는 양자컴퓨터 이야기'],
+   qs:[['공학의 미래',2],['미래를 바꾼 아홉 가지 알고리즘',0]],
+   vary:['게이트 종류(AND · OR · NOT · XOR · NAND)','입력 조합','회로를 이루는 게이트 수'],
+   see:['진리표','출력이 바뀌는 입력','같은 기능을 더 적은 게이트로 만들 수 있는지'],
+   mission:'반가산기를 만든 뒤 두 개를 이어 전가산기로 넓혀 보세요. 같은 전가산기를 NAND 게이트만으로 만들면 몇 개가 필요한지 세고, 게이트 수가 칩 면적·전력과 어떤 관계일지 생각해 쓰세요.'},
+  {id:'arduino', name:'마이크로비트 · 아두이노 실험실', kind:'센서 · 제어 · setup/loop', st:'ready', ax:['M','P'],
+   desc:'CdS 야간등, DC모터, 초음파 센서와 서보처럼 수업에서 쓰는 회로를 코드와 함께 시뮬레이션합니다.',
+   books:['더 빠르게 실패하기','로봇 다빈치 꿈을 설계하다','최고의 엔지니어는 어떻게 성장하는가'],
+   qs:[['로봇 다빈치 꿈을 설계하다',0],['더 빠르게 실패하기',1]],
+   vary:['센서 문턱값(CdS 밝기 기준)','loop 안의 지연 시간(delay)','측정 횟수와 평균 내기'],
+   see:['LED · 모터가 켜지고 꺼지는 순간','값이 떨리는 정도(노이즈)','반응이 늦어지는 정도'],
+   mission:'CdS 야간등의 문턱값을 세 가지로 바꿔, 켜짐과 꺼짐이 깜빡이며 되풀이되는 구간이 생기는지 확인하세요. 깜빡임을 줄이는 방법(문턱값 두 개 쓰기, 평균 내기) 하나를 넣어 전후를 비교하세요.'},
+  {id:'automata', name:'오토마타 모듈', kind:'캠 · 기어 · 링크 · 기계식 논리', st:'ready', ax:['M','P'],
+   desc:'표준화한 기계 요소 블록을 블록 코딩처럼 이어, 원하는 움직임을 기구로 ‘번역’해 봅니다.',
+   books:['포크는 왜 네 갈퀴를 달게 되었나','공학을 생각한다','공대생도 잘 모르는 재미있는 공학 이야기'],
+   qs:[['포크는 왜 네 갈퀴를 달게 되었나',1],['공학을 생각한다',1]],
+   vary:['캠 · 크랭크 모양','기어 잇수 비','모듈을 잇는 순서'],
+   see:['출력 운동의 모양(왕복 · 회전 · 멈춤)','속도와 힘의 변화','걸리거나 헛도는 곳'],
+   mission:'같은 입력 회전으로 ‘올라갔다 잠시 멈췄다 내려오는’ 움직임을 만들어 보세요. 캠 모양 하나만 바꿔 멈추는 시간을 늘리고, 작은 모양 변화가 움직임을 얼마나 바꾸는지 『포크는 왜 네 갈퀴를 달게 되었나』 선배 질문과 이어 쓰세요.'},
+  {id:'robotarm', name:'미디어파이프 로봇팔 (심투리얼)', kind:'손 추적 · 로봇팔 · sim-to-real', st:'dev', ax:['F','B'],
+   desc:'웹캠으로 손과 팔의 움직임을 추적해 화면 속 로봇팔이 따라 하게 하고, 나중에는 실물 로봇팔로 옮깁니다.',
+   books:['데니스 홍, 상상을 현실로 만드는 법','로봇의 자리','AI, 생체모방의 기술'],
+   qs:[['데니스 홍, 상상을 현실로 만드는 법',1],['AI, 생체모방의 기술',1]],
+   vary:['손 추적 값을 부드럽게 하는 정도(필터)','관절이 움직일 수 있는 범위','따라 하는 속도'],
+   see:['손과 로봇팔 사이의 지연','떨림','관절 한계에 걸리는 자세'],
+   mission:'같은 손 동작을 필터를 약하게 · 강하게 두 번 따라 하게 하고, 떨림과 지연이 어떻게 맞바뀌는지 기록하세요. 실물 로봇팔이라면 어느 쪽이 더 안전할지 까닭과 함께 쓰세요.'},
+  {id:'truss', name:'다리 · 구조물 하중 실험', kind:'트러스 · 하중 · 파괴', st:'plan', ax:['P','S'],
+   desc:'부재 배치와 하중 위치를 바꿔 구조물이 어떻게 휘고 무너지는지 봅니다. 시뮬레이터를 만들기 전까지는 막대 다리 실물 실험으로 합니다.',
+   books:['구조: 구조물은 왜 무너지지 않는가','인간이 초대한 대형 참사','실패한 디자인은 없다','건물이 무너지는 21가지 이유'],
+   qs:[['구조: 구조물은 왜 무너지지 않는가',0],['구조: 구조물은 왜 무너지지 않는가',1]],
+   vary:['부재 배치(삼각형 · 사각형)','하중을 올리는 위치','부재 두께 · 재료'],
+   see:['처짐','먼저 끊어지거나 벌어지는 곳','무너지는 방식(한순간 · 서서히)'],
+   mission:'아이스크림 막대나 종이 빨대로 길이가 같은 다리 두 개(삼각형 배치 · 사각형 배치)를 만들고, 가운데에 추를 하나씩 올리며 처짐과 무너지는 방식을 비교하세요. 결과를 『구조』 선배 질문에 대한 내 답으로 정리하세요.'}
+];
+const LAB_BY = Object.fromEntries(LAB_SIMS.map(s=>[s.id,s]));
+const LAB_ST = {open:'바로 열기', ready:'주소 넣기 전', dev:'만드는 중', plan:'만들 예정'};
+const labState = s => LAB_LINKS[s.id] ? 'open' : s.st;
+const labQ = ([t,i]) => { const b = NEW_BY[t]; return b && b.qs[i] ? {t, y:b.qs[i][0], q:b.qs[i][1]} : null; };
+
+/* 질문 유형: 2026 비중은 추이 분석 값 */
+const LAB_TYPES = [
+  {k:'tech', name:'기술적 탐구', pct:'32.9%', how:'시뮬레이터나 실험에서 조건을 바꿔 확인하기',
+   d:'기술이 어떤 원리로, 어떤 조건에서 작동하는지 묻는 질문입니다. 말로 답하기보다 조건을 직접 바꿔 보면 답에 가까워집니다.',
+   steps:['질문에서 ‘바꿀 조건’ 하나를 고릅니다. (예: 부재 배치, 문턱값, 데이터의 치우침)','나머지 조건은 그대로 둡니다.','값을 세 번 이상 바꿔 보며 결과를 표로 기록합니다.','시뮬레이터와 실제가 다를 수 있는 점을 적습니다.'],
+   ex:[['구조: 구조물은 왜 무너지지 않는가',0],['로봇 다빈치 꿈을 설계하다',0],['태양을 만드는 사람들',0]],
+   go:[['sims','아래 시뮬레이터 카드 보기'],['#write/inquiry','탐구 기록지 쓰기']],
+   kw:['원리','구조','작동','효율','소재','재료','하중','회로','알고리즘','센서','신호','노이즈','제어','전력','발열','강도','피로','균열','결정','반응','측정','오차','공정','속도','정확','에너지','어떻게 하면','왜','이유는','차이']},
+  {k:'social', name:'사회 · 제도 · 정책', pct:'28.3%', how:'자료를 찾아 비교하고 이해관계자를 나눠 보기',
+   d:'기술이 사회 제도, 산업, 국가 전략과 어떻게 얽히는지 묻는 질문입니다. 보고서와 통계로 근거를 찾고 입장을 나눠 봅니다.',
+   steps:['KISTEP 기술동향 보고서나 정부 · 연구기관 통계에서 근거 자료를 두 개 이상 찾습니다.','두 나라, 두 제도, 두 기업처럼 비교할 짝을 정해 표로 정리합니다.','이해관계자(개발자 · 이용자 · 정부 · 지역 주민 등)마다 얻는 것과 잃는 것을 나눕니다.'],
+   ex:[['로봇의 자리',1],['칩 워',0]],
+   go:[['#write/human','활동 02 조사표 쓰기'],['#write/inquiry','탐구 기록지 쓰기']],
+   kw:['사회','제도','정책','법','시민','국가','정부','기업','시장','투자','산업','일자리','규제','국제','안보','플랫폼','지원','통제']},
+  {k:'future', name:'미래 전망', pct:'23.4%', how:'낙관 · 비관 시나리오를 나란히 세워 보기',
+   d:'기술이 앞으로 어떻게 될지 묻는 질문입니다. 정답이 없으니, 근거가 다른 두 시나리오를 세우고 무엇을 보면 판가름 날지 정합니다.',
+   steps:['같은 기술의 ‘잘 풀린 미래’와 ‘막힌 미래’ 시나리오를 하나씩 씁니다.','각 시나리오의 근거를 책과 보고서에서 하나 이상 찾습니다.','5~10년 뒤 어느 쪽인지 판가름할 지표(가격, 효율, 보급률 등)를 정합니다.'],
+   ex:[['인간이 초대한 대형 참사',1],['태양을 만드는 사람들',1]],
+   go:[['#write/bigdata','활동 01 빅데이터 토론'],['#write/inquiry','탐구 기록지 쓰기']],
+   kw:['미래','앞으로','2030','2050','10년','전망','상용화','시대','발전할수록','될까','대체']},
+  {k:'ethics', name:'윤리 · 가치 판단', pct:'16.1+11.2%', how:'판단 기준을 세우고 딜레마로 토론하기',
+   d:'누가 책임지는가, 무엇을 먼저 할 것인가처럼 고르는 기준을 묻는 질문입니다. 기준을 드러내고 서로 다른 기준끼리 부딪혀 봅니다.',
+   steps:['판단 기준을 세 개 정합니다. (예: 안전, 비용, 환경, 공정성)','기준마다 중요도를 매기고, 그렇게 매긴 까닭을 씁니다.','기준의 순서를 바꾸면 결론이 어떻게 달라지는지 확인합니다.'],
+   ex:[['공학을 생각한다',0],['공학이란 무엇인가',0]],
+   go:[['#write/dilemma','활동 03 자율주행 딜레마'],['#write/inquiry','탐구 기록지 쓰기']],
+   kw:['윤리','책임','옳','우선','기준','공정','편견','가치','도덕','권리','해야 하는가','해야 할까','누가','어디까지']},
+  {k:'self', name:'자기성찰 · 진로', pct:'3.6%', how:'문제 정의형 질문으로 다시 써 보기',
+   d:'‘나는 어떤 공학자가 될까’ 같은 질문입니다. 2025학년도에는 많았지만 2026학년도에는 줄었습니다. 내가 풀고 싶은 문제를 넣어 다시 쓰면 탐구할 수 있는 질문이 됩니다.',
+   steps:['질문 속 ‘나’를, 내가 관심 있는 기술이나 문제로 바꿉니다.','그 문제에서 바꿀 수 있는 조건을 하나 찾습니다.','다시 쓴 질문의 유형을 위에서 다시 골라 봅니다.'],
+   ex:[],
+   swap:['나는 어떤 공학자가 되어야 할까?','재난 현장에서 구조 로봇이 두 발 걷기와 바퀴 중 무엇을 택해야 구조 성공률이 높아질까?'],
+   go:[['#write/record','활동 04 독서활동 기록'],['#teach/case-question','사례 02 선배 질문 고쳐 쓰기']],
+   kw:['나는','내가','나의','진로','공학자가 되','꿈','어떤 사람','되고 싶']}
+];
+const LAB_TYPE_BY = Object.fromEntries(LAB_TYPES.map(t=>[t.k,t]));
+function labGuess(text){
+  const s = String(text||'');
+  const sc = LAB_TYPES.map(t=>({k:t.k, n:t.kw.reduce((a,w)=>a + (s.includes(w) ? 1 : 0), 0)}));
+  sc.sort((a,b)=>b.n-a.n);
+  return sc[0].n ? sc : null;
+}
+
+/* 다른 탭에서 쓰는 조각 */
+function labForBook(title){
+  const list = LAB_SIMS.filter(s=>s.books.includes(title));
+  if(!list.length) return '';
+  return `<div class="d-section"><h4>이 책으로 해 볼 탐구</h4><div class="d-lab">${list.map(s=>`<a href="#lab/sim-${s.id}"><b>${esc(s.name)}</b> · <small>${LAB_ST[labState(s)]}</small><span>${esc(s.mission.split('.')[0])}.</span></a>`).join('')}</div></div>`;
+}
+function labForType(ax){
+  const list = LAB_SIMS.filter(s=>s.ax.includes(ax));
+  if(!list.length) return '';
+  return `<section class="lab-box mt-lab"><p class="eyebrow">읽은 다음에는</p><h3 style="margin:2px 0 6px;font-size:17px">이 성향으로 해 볼 탐구</h3>
+    <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)">책을 읽고 질문이 생기면 「탐구 실험실」에서 직접 확인해 보세요.</p>
+    <div class="lab-go">${list.map(s=>`<a href="#lab/sim-${s.id}">${esc(s.name)}</a>`).join('')}<a href="#lab">탐구 실험실 전체 보기</a></div></section>`;
+}
+function labStartRecord(simId, book){
+  const s = LAB_BY[simId], k = 'gr_act_inquiry';
+  const st = store.get(k) || {answers:{}, savedAt:null};
+  st.answers = st.answers || {};
+  if(s && !st.answers.sim) st.answers.sim = s.name;
+  if(book && !st.answers.book) st.answers.book = book;
+  store.set(k, st);
+  location.hash = '#write/inquiry';
+}
+
+const Lab = (function(){
+  const grid = document.getElementById('lab-grid');
+  const allBooks = new Set(); LAB_SIMS.forEach(s=>s.books.forEach(b=>allBooks.add(b)));
+  document.getElementById('lab-n-sim').textContent = LAB_SIMS.length;
+  document.getElementById('lab-n-book').textContent = allBooks.size;
+
+  /* 시뮬레이터 카드 */
+  LAB_SIMS.forEach(s=>{
+    const el = document.createElement('a');
+    el.className = 'card sim-card'; el.href = '#lab/sim-' + s.id; el.style.textDecoration = 'none'; el.dataset.sim = s.id;
+    const state = labState(s);
+    el.innerHTML = `<div class="card-top"><span class="kind">${esc(s.kind)}</span><span class="st ${state}">${LAB_ST[state]}</span></div>
+      <h3>${esc(s.name)}</h3>
+      <div class="summary">${esc(s.desc)}</div>
+      <div class="bks"><i>연결 책</i>${s.books.map(esc).join(' · ')}</div>
+      <div class="card-bottom"><span class="pill field">선배 질문 ${s.qs.map(labQ).filter(Boolean).length}개</span><span class="pill">15분 미션</span></div>`;
+    grid.appendChild(el);
+  });
+
+  /* 지난 성향 결과가 있으면 맞는 카드 강조 */
+  function showMe(){
+    const me = document.getElementById('lab-me');
+    let r = null;
+    try{ const a = JSON.parse(localStorage.getItem('gr_match_last')); if(Array.isArray(a) && a.length===8) r = mtResult(a); }catch(e){}
+    grid.querySelectorAll('.sim-card').forEach(c=>c.classList.remove('hi'));
+    if(!r){ me.innerHTML = `「나에게 맞는 책」에서 성향을 알아보면, 그 성향에 맞는 실험이 여기에 표시됩니다. <a href="#match">성향 알아보기 →</a>`; return; }
+    const T = MT_AXIS[r.type];
+    const hits = LAB_SIMS.filter(s=>s.ax.includes(r.type));
+    hits.forEach(s=>{ const c = grid.querySelector(`[data-sim="${s.id}"]`); if(c) c.classList.add('hi'); });
+    me.innerHTML = `지난 성향 결과 <b>${T.em} ${esc(T.ch)}</b>에게 맞는 실험을 강조해 두었습니다.` + (hits.length ? '' : ' (이 성향에 바로 맞는 시뮬레이터는 아직 없어요. 질문 유형으로 골라 보세요.)');
+  }
+
+  /* 질문 유형 고르기 */
+  const typesBox = document.getElementById('lab-types'), out = document.getElementById('lab-out');
+  LAB_TYPES.forEach(t=>{
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lab-type-btn'; b.dataset.k = t.k; b.setAttribute('aria-pressed','false');
+    b.innerHTML = `${esc(t.name)}<small>${t.pct}</small>`;
+    b.addEventListener('click', ()=>pick(t.k));
+    typesBox.appendChild(b);
+  });
+  function pick(k){
+    const t = LAB_TYPE_BY[k];
+    typesBox.querySelectorAll('.lab-type-btn').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
+    const ex = t.ex.map(labQ).filter(Boolean);
+    const exHTML = t.swap
+      ? `<div class="ex"><h4>이렇게 바꿔 써 보세요</h4><p class="bad" style="margin:0 0 6px">${esc(t.swap[0])}</p><p class="good" style="margin:0">${esc(t.swap[1])}</p></div>`
+      : `<div class="ex"><h4>이 유형의 선배 질문</h4><ul style="margin:0;padding-left:16px">${ex.map(x=>`<li><span class="bk">『${esc(x.t)}』</span>${esc(x.q)}</li>`).join('')}</ul></div>`;
+    out.innerHTML = `<div><h3>${esc(t.name)} → ${esc(t.how)}</h3><p>${esc(t.d)}</p><ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="lab-go">${t.go.map(([h,n])=> h==='sims' ? `<button type="button" data-scroll="lab-sec-sims">${esc(n)}</button>` : `<a href="${h}">${esc(n)}</a>`).join('')}</div></div>${exHTML}`;
+    out.hidden = false;
+    out.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click', ()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth', block:'start'})));
+  }
+  const qIn = document.getElementById('lab-q'), guess = document.getElementById('lab-guess');
+  document.getElementById('lab-q-go').addEventListener('click', ()=>{
+    const v = qIn.value.trim();
+    if(!v){ guess.textContent = '질문을 먼저 적어 주세요.'; qIn.focus(); return; }
+    const sc = labGuess(v);
+    if(!sc){ guess.textContent = '낱말만으로는 유형을 짐작하기 어려워요. 아래에서 가장 가까운 유형을 직접 골라 보세요.'; return; }
+    const top = LAB_TYPE_BY[sc[0].k], second = sc[1].n && sc[1].n === sc[0].n ? LAB_TYPE_BY[sc[1].k] : null;
+    guess.innerHTML = `낱말로 보면 <b>${esc(top.name)}</b>에 가까워 보여요.` + (second ? ` <b>${esc(second.name)}</b> 성격도 함께 있어요.` : '') + ' 맞지 않으면 다른 유형을 눌러 보세요.';
+    pick(top.k);
+  });
+
+  /* 시뮬레이터 상세 (공통 상세 창 재사용) */
+  function openSim(id){
+    const s = LAB_BY[id]; if(!s) return false;
+    const state = labState(s), url = LAB_LINKS[s.id];
+    const qs = s.qs.map(labQ).filter(Boolean);
+    const openBtn = url
+      ? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">시뮬레이터 열기 ↗</a>`
+      : `<span class="btn" aria-disabled="true">${state==='plan' ? '시뮬레이터는 만들 예정 · 아래 실물 실험으로' : state==='dev' ? '지금 만드는 중' : '선생님이 주소를 넣으면 열립니다'}</span>`;
+    const body = `
+      <div class="d-section"><p style="margin:0">${esc(s.desc)}</p></div>
+      <div class="d-section"><div class="d-btns">${openBtn}<button class="btn" type="button" id="lab-rec">이 실험으로 탐구 기록지 쓰기</button></div></div>
+      <div class="d-section"><h4>연결 책</h4><div class="d-bklist">${s.books.map(t=>`<button type="button" data-bk="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
+      ${qs.length ? `<div class="d-section"><h4>선배들이 낸 질문 · 이 실험으로 확인해 보기</h4><ul class="qlist">${qs.map(x=>`<li><span class="yq">${esc(x.y)}</span>${esc(x.q)} <small style="color:var(--ink-dim)">— 『${esc(x.t)}』</small></li>`).join('')}</ul></div>` : ''}
+      <div class="d-section"><h4>바꿔 볼 조건과 관찰할 것</h4><table class="d-sim-tbl"><tbody>
+        <tr><th>바꿔 볼 조건 (한 번에 하나만)</th><td>${s.vary.map(esc).join('<br>')}</td></tr>
+        <tr><th>관찰 · 측정할 것</th><td>${s.see.map(esc).join('<br>')}</td></tr></tbody></table></div>
+      <div class="d-section"><h4>15분 미션</h4><p class="d-mission">${esc(s.mission)}</p></div>
+      <div class="d-section"><p class="src">미션은 수업용 초안입니다. 시뮬레이터 화면에 같은 조건이 없으면 가장 가까운 조건으로 바꿔 해 보세요.</p></div>`;
+    openDialog(s.name, `${esc(s.kind)} · <span class="st ${state}" style="font-size:11px;padding:3px 8px;border-radius:999px">${LAB_ST[state]}</span>`, body);
+    const d = document.getElementById('d-body');
+    d.querySelectorAll('[data-bk]').forEach(b=>b.addEventListener('click', ()=>bookDetail(b.dataset.bk)));
+    d.querySelector('#lab-rec').addEventListener('click', ()=>{ dialog.close(); labStartRecord(s.id, s.books[0]); });
+    return true;
+  }
+
+  /* 공차 계산기 */
+  const T_FIT = {
+    fdm:   {loose:0.40, slide:0.20, press:0.10},   /* 지름 · 폭에 더하는 값 */
+    laser: {loose:0.20, slide:0.05, press:-0.10}   /* 잘린 뒤 실제 틈, 커프는 따로 뺌 */
+  };
+  const T_NAME = {loose:'헐겁게', slide:'손으로 끼움', press:'꽉 끼움'};
+  const tp = document.getElementById('tol-proc'), tsh = document.getElementById('tol-shape'), tsz = document.getElementById('tol-size'), tk = document.getElementById('tol-kerf'), tkl = document.getElementById('tol-kerf-l'), tres = document.getElementById('tol-res');
+  const f2 = n => (Math.round(n*100)/100).toFixed(2);
+  function tol(){
+    const proc = tp.value, shape = tsh.value, fit = (document.querySelector('input[name="tol-fit"]:checked')||{}).value || 'slide';
+    tkl.style.display = proc==='laser' ? '' : 'none';
+    const size = parseFloat(tsz.value), kerf = Math.max(0, parseFloat(tk.value)||0);
+    if(!(size > 0)){ tres.innerHTML = '<p>끼울 부품의 치수를 mm로 적어 주세요.</p>'; return; }
+    const gap = T_FIT[proc][fit];
+    const draw = proc==='laser' ? size + gap - kerf : size + gap;
+    const what = shape==='hole' ? '구멍 지름' : '홈 너비';
+    const tests = [draw-0.1, draw, draw+0.1].map(f2).join(' / ');
+    const note = proc==='laser'
+      ? `레이저는 선을 따라 커프(${f2(kerf)}mm)만큼 태워 없애므로, 구멍과 홈은 그린 것보다 그만큼 커집니다. 그래서 커프를 빼고 그렸습니다. MDF 3t는 실제 두께가 판마다 2.7~3.1mm로 달라 반드시 캘리퍼로 재서 넣으세요.`
+      : `FDM은 구멍이 그린 것보다 작게, 바깥 치수는 크게 나오는 경향이 있습니다. 세워서 뽑는 구멍은 더 둥글게, 눕혀 뽑는 구멍은 위쪽이 처질 수 있습니다.`;
+    tres.innerHTML = `<p style="margin:0">${what}${shape==='hole'?'은':'는'} 이렇게 그리세요 · ${T_NAME[fit]}</p>
+      <div class="big">${f2(draw)} mm</div>
+      <p>틈 ${gap>=0?'+':''}${f2(gap)}mm${proc==='laser' ? ` · 커프 −${f2(kerf)}mm` : ''} 기준의 출발값입니다. 기계와 재료마다 다르니 <b>시험편 세 개</b>를 먼저 만들어 맞는 것을 고르세요: <span class="comb">${tests} mm</span></p>
+      <p style="color:var(--ink-dim)">${note}</p>`;
+  }
+  [tp, tsh, tsz, tk].forEach(el=>el.addEventListener('input', tol));
+  document.querySelectorAll('input[name="tol-fit"]').forEach(el=>el.addEventListener('change', tol));
+  tol();
+
+  /* 점검표 (저장하지 않음) */
+  const CHK = {
+    'chk-solder':[
+      ['납땜 전', ['인두 거치대에 인두를 두고, 환기가 되는지 확인했다','인두 끝(팁)을 젖은 스펀지나 황동 수세미로 닦았다','부품 방향을 확인했다 (LED는 긴 다리가 +, 전해 콘덴서는 띠 쪽이 −)','부품을 기판에 꽂고 다리를 살짝 벌려 고정했다']],
+      ['납땜 중', ['인두로 패드와 부품 다리를 함께 2~3초 데웠다','납은 인두가 아니라 데워진 패드 쪽에 댔다','납이 퍼지면 납을 먼저 떼고, 인두를 뗐다']],
+      ['납땜 후', ['납이 산 모양(원뿔)으로 반짝이고, 공처럼 맺히지 않았다 (냉납 아님)','옆 패드와 납이 붙지 않았다 (브리지 없음)','남은 다리를 잘랐고, 잘린 조각이 기판 위에 없다','멀티미터 통전 모드로 연결을 확인했다']]
+    ],
+    'chk-wire':[
+      ['전원', ['배터리 전압이 충분하다 (멀티미터로 확인)','전원의 +와 −를 바르게 연결했다','모든 부품의 GND(−)가 한곳으로 이어져 있다 (공통 GND)']],
+      ['모터 · 통신', ['모터는 아두이노 핀에 직접 잇지 않고 모터 드라이버를 거쳤다','블루투스 모듈의 TX는 상대 RX에, RX는 상대 TX에 엇갈려 이었다','코드의 핀 번호와 실제 꽂은 핀이 같다']],
+      ['그래도 안 되면', ['전선을 한 구간씩 멀티미터로 통전 확인했다 (끊긴 선, 헐거운 점퍼선)','부품 하나만 남기고 나머지를 빼서 하나씩 다시 붙여 보았다','증상과 확인한 내용을 디버깅 일지에 적었다']]
+    ]
+  };
+  Object.entries(CHK).forEach(([id, groups])=>{
+    const ul = document.getElementById(id), n = document.getElementById(id + '-n');
+    ul.innerHTML = groups.map(([h, items])=>`<li><h4>${esc(h)}</h4></li>` + items.map(x=>`<li><label><input type="checkbox">${esc(x)}</label></li>`).join('')).join('');
+    const boxes = ul.querySelectorAll('input');
+    const upd = ()=>{ n.textContent = `${[...boxes].filter(b=>b.checked).length} / ${boxes.length} 확인`; };
+    boxes.forEach(b=>b.addEventListener('change', upd)); upd();
+    document.querySelector(`[data-reset="${id}"]`).addEventListener('click', ()=>{ boxes.forEach(b=>b.checked=false); upd(); });
+  });
+
+  const SEC = {type:'lab-sec-type', sims:'lab-sec-sims', tools:'lab-sec-tools', write:'lab-sec-write', teacher:'lab-sec-teacher'};
+  function show(sub){
+    showMe();
+    if(!sub) return;
+    if(/^sim-/.test(sub)){ openSim(sub.slice(4)); return; }
+    if(/^type-/.test(sub) && LAB_TYPE_BY[sub.slice(5)]){ pick(sub.slice(5)); sub = 'type'; }
+    if(SEC[sub]) setTimeout(()=>document.getElementById(SEC[sub]).scrollIntoView({block:'start'}), 0);
+  }
+  /* 상세 창을 닫으면 주소를 #lab으로 되돌려, 같은 카드를 다시 눌러도 열리게 */
+  dialog.addEventListener('close', ()=>{ if(/^#lab\/sim-/.test(location.hash)) history.replaceState(null,'','#lab'); });
+  return {show, openSim};
+})();
+
+
 /* ---------- tabs (hash) ---------- */
 (function(){
-  const names = ['match','books','write','teach'];
+  const names = ['match','books','write','lab','teach'];
   function show(){
     let h = location.hash.slice(1);
     { const [a0, a1] = h.split('/');   // 예전 주소 호환
@@ -2519,8 +3115,9 @@ const QB = (function(){
     if(bookG) openBookByG(bookG);
     if(cur==='match') Match.show(sub);
     if(cur==='write') showWrite(sub); else if(cur==='teach') showTeach(sub); else ActView.hideBar();
+    if(cur==='lab') Lab.show(sub);
   }
-  window.addEventListener('hashchange', ()=>{ show(); if(!/^#book-/.test(location.hash)) window.scrollTo(0,0); });
+  window.addEventListener('hashchange', ()=>{ show(); if(!/^#(book-|lab\/sim-)/.test(location.hash)) window.scrollTo(0,0); });
   show();
 })();
 </script>
